@@ -7,7 +7,7 @@ in ppltx-app game
 --truncate table `fp_scheduled_query.daily_segment`
 --create or replace table `fp_scheduled_query.daily_segment`
 --as
-insert into `ppltx-tutorial-dev.fp_scheduled_query.daily_segment`
+insert into `ppltx-tutorial-dev-ilya.fp_scheduled_query.daily_segment`
 SELECT
   current_timestamp() as run_time,
   a as rn,
