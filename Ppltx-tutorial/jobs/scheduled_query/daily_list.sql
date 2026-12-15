@@ -3,7 +3,7 @@ list of top 100 most active users
 in ppltx-app game
 
 */
---ppltx-tutorial-dev.fp_scheduled_query.daily_segment
+--ppltx-tutorial-dev-ilya.fp_scheduled_query.daily_segment
 --truncate table `fp_scheduled_query.daily_segment`
 --create or replace table `fp_scheduled_query.daily_segment`
 --as

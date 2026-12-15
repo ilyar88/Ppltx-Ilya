@@ -12,7 +12,7 @@ mkdir admin
 [link to console ](https://console.cloud.google.com/bigquery?project=ll-data-training)
 
 Create two projects in BigQuery
-- ppltx-tutorial-dev
+- ppltx-tutorial-dev-ilya
 - ppltx-tutorial-prod
 
 ## Create Git Project

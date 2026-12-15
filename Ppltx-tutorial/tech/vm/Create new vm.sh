@@ -30,7 +30,7 @@ gcloud compute resource-policies create snapshot-schedule default-schedule-1 \
     --daily-schedule \
     --start-time=14:00 \
 && \
-gcloud compute disks add-resource-policies vm-ppltx-dev \
+gcloud compute disks add-resource-policies vm-ppltx-prod \
     --project=ppltx-tutorial-dev-ilya \
     --zone=us-central1-f \
     --resource-policies=projects/ppltx-tutorial-dev-ilya/regions/us-central1/resourcePolicies/default-schedule-1

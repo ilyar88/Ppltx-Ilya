@@ -1,0 +1,7 @@
+google-cloud-bigquery
+google-cloud-bigquery-storage
+pandas
+pyarrow
+db-dtypes
+requests
+pandas-gbq

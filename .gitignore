@@ -19,3 +19,6 @@ draft/
 
 # ignore all .pdf files in the doc/ directory and any of its subdirectories
 #doc/**/*.pdf
+# job output (logs and data) created by the ETL
+temp/
+.venv/

@@ -1,0 +1,27 @@
+{
+  "daily_kpis_etl": {
+    "alerts": {
+      "daily_user_panel": {
+        "dataset": "fp_daily_kpis_etl",
+        "table": "daily_user_panel",
+        "date_column": "dt",
+        "thresh_in_days": 1,
+        "description": "Check that daily_user_panel has data from the last day"
+      },
+      "installs": {
+        "dataset": "fp_daily_kpis_etl",
+        "table": "installs",
+        "date_column": "install_dt",
+        "thresh_in_days": 1,
+        "description": "Check that installs has data from the last day"
+      },
+      "last_activity": {
+        "dataset": "fp_daily_kpis_etl",
+        "table": "last_activity",
+        "date_column": "last_activity_dt",
+        "thresh_in_days": 1,
+        "description": "Check that last_activity has data from the last day"
+      }
+    }
+  }
+}
