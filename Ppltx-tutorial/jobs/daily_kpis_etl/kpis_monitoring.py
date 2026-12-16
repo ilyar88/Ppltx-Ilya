@@ -138,7 +138,6 @@ df_all = pd.DataFrame(columns=[alert_columns])  # stays empty on dry-run or quer
 for alert_group_name, alerts in etl_configuration.items():
     header(alert_group_name)
 
-    query_sql = readFile(home / repo_name / repo_tail / f"queries/kpis_alert.sql")
     conf = alerts["alerts"]
     # print(conf)
     query_params_base = { "date" : y_m_d,
@@ -150,9 +149,12 @@ for alert_group_name, alerts in etl_configuration.items():
     for alert_name, alert_conf in conf.items():
         print(alert_name)
 
+        query_sql = readFile(home / repo_name / repo_tail / f"queries/{alert_conf['query']}.sql")
+
         # enriched query params
         query_params = query_params_base
         query_params.update(alert_conf)
+        query_params["kpis_name"] = alert_name
 
         # assign the params to the base query
         query = query_sql.format(**query_params)
@@ -188,10 +190,10 @@ for alert_group_name, alerts in etl_configuration.items():
 if (df_all[alert_columns]).any():
     # extract only the rows with raising_flag = True
     print(df_all[df_all[alert_columns]])
-    error_msg = "[KPIs Alert]"
+    error_msg = "[Kpis Alert]"
     df_alert = df_all[df_all[alert_columns]]
     df_alert = df_alert.loc[:, df_alert.columns != 'message']
-    msg = (f"{error_msg}\n\n*These KPIs weren't updated in more than N days*\n" + format_dataframe_for_slack(df_alert)) # query_df.to_string(index=1))
+    msg = (f"{error_msg}\n\n*There is a significant change in the KPIs*\n" + format_dataframe_for_slack(df_alert)) # query_df.to_string(index=1))
     # slack_obj.update_with_slack_message(msg)
     writeFile(logs_path /  "kpis_monitoring_msg.md", msg)
     print(msg)
