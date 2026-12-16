@@ -1,26 +1,29 @@
 {
   "daily_kpis_etl": {
     "alerts": {
-      "daily_user_panel": {
+      "dau": {
+        "query": "dau_alerts",
         "dataset": "fp_daily_kpis_etl",
-        "table": "daily_user_panel",
-        "date_column": "dt",
-        "thresh_in_days": 1,
-        "description": "Check that daily_user_panel has data from the last day"
+        "table_id": "daily_user_panel",
+        "d1": "d1",
+        "thresh_in_percent": 0.3,
+        "description": "DAU changed by more than 30% vs the previous day"
       },
       "installs": {
+        "query": "installs_alerts",
         "dataset": "fp_daily_kpis_etl",
-        "table": "installs",
-        "date_column": "install_dt",
-        "thresh_in_days": 1,
-        "description": "Check that installs has data from the last day"
+        "table_id": "installs",
+        "d1": "d1",
+        "thresh_in_percent": 0.3,
+        "description": "Installs changed by more than 30% vs the previous day"
       },
       "last_activity": {
+        "query": "last_activity_alerts",
         "dataset": "fp_daily_kpis_etl",
-        "table": "last_activity",
-        "date_column": "last_activity_dt",
-        "thresh_in_days": 1,
-        "description": "Check that last_activity has data from the last day"
+        "table_id": "last_activity",
+        "d1": "d1",
+        "thresh_in_percent": 0.3,
+        "description": "Last-activity users changed by more than 30% vs the previous day"
       }
     }
   }
