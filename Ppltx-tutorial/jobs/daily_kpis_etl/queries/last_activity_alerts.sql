@@ -8,11 +8,11 @@
  run_time
  {run_time}
  */
-SELECT abs((t_installs - { d1 }) / { d1 }) > { thresh_in_percent } as raise_flag,
+SELECT abs((t_installs - {d1}) / {d1}) > {thresh_in_percent} as raise_flag,
     "{kpis_name}" as kpi,
     dt,
     t_installs as metric,
-    { d1 } as previous_metric,
+    {d1} as previous_metric,
     "{project}.{dataset}.{table_id}" as table_name --  DAU / d1 > 1.1 as raise_flag
 FROM -- {project}.{dataset}.{table_id}
     (
@@ -20,7 +20,7 @@ FROM -- {project}.{dataset}.{table_id}
             t_installs,
             LAG(t_installs, 1) over (
                 order by dt
-            ) as { d1 }
+            ) as {d1}
         FROM (
                 SELECT last_activity_dt as dt,
                     count(1) as t_installs
