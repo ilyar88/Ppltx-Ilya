@@ -180,6 +180,10 @@ for kpis_group_name, group_conf in kpis_configuration.items():
                 query_dict[kpis_name] = {}
                 # get job details
                 job_id.result()  # wait for the query, so errors are caught here
+                # save a preview of the KPI table to temp/data and show it in the terminal
+                query_df = client.query(f"SELECT * FROM `{project_id}.{kpis_conf['dataset_dst']}.{kpis_name}` LIMIT 10").to_dataframe()
+                query_df.to_csv(data_path / f"{kpis_name}.csv", index=False)
+                print(query_df)
 
                 # union the queries results
                 # if len(query_dict.keys()) == 1:
