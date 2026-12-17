@@ -1,0 +1,11 @@
+{
+  "dwh_monitoring": {
+    "alerts": {
+      "last_modified": {
+        "query": "last_modified_alerts",
+        "days": 1,
+        "description": "Tables not updated for more than N days, or never updated after the day they were created"
+      }
+    }
+  }
+}

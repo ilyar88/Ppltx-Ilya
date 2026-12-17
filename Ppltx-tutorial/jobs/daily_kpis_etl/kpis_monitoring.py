@@ -61,8 +61,8 @@ def process_command_line(argv):
                         help="""Operation to perform. The arguments for each option are:
                         Full_Load:   --date""",
                         default="ppltx-tutorial-dev-ilya")
-    parser.add_argument("--etl-action", choices=["init", "daily", "delete"], help="""The action the etl job""")
-    parser.add_argument("--etl-name", help="""The name of the etl job""")
+    parser.add_argument("--etl-action", choices=["init", "daily", "delete"], default="daily", help="""The action the etl job""")
+    parser.add_argument("--etl-name", help="""The name of the etl job""", default="kpis")
     parser.add_argument("--dry-run", help="""if True don't execute the queries""", action="store_true")
     parser.add_argument("--days-back", help="""The number of days we want to go back""",
                         default=0)

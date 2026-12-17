@@ -68,7 +68,7 @@ def process_command_line(argv):
                         help="""Operation to perform. The arguments for each option are:
                         Full_Load:   --date""",
                         default="ppltx-tutorial-dev-ilya")
-    parser.add_argument("--etl-action", choices=["init", "daily", "delete"], help="""The action the etl job""")
+    parser.add_argument("--etl-action", choices=["init", "daily", "delete"], default="daily", help="""The action the etl job""")
     parser.add_argument("--etl-name", help="""The name of the etl job""", default="daily_kpis")
     parser.add_argument("--dry-run", help="""if True don't execute the queries""", action="store_true")
     parser.add_argument("--days-back", help="""The number of days we want to go back""",
@@ -140,6 +140,7 @@ kpis_configuration = readJsonFile(folder_name / f"config/{etl_name}_config.json"
 
 # dictionary for queries
 query_dict = {}
+failed_kpis = []
 
 # Iterate all the KPIs groups in the conf
 for kpis_group_name, group_conf in kpis_configuration.items():
@@ -191,6 +192,7 @@ for kpis_group_name, group_conf in kpis_configuration.items():
                 # else:
                 #     df_all = pd.concat([df_all, query_df], ignore_index=True)
             except Exception as s:
+                failed_kpis.append(kpis_name)
                 msg_error = f"The error is {s}"
                 header(f"Hi BI Developer we have a problem\nOpen file {str(logs_path)}/{kpis_name}_error.md")
                 print(msg_error)
@@ -199,4 +201,7 @@ for kpis_group_name, group_conf in kpis_configuration.items():
 
 
 if not flags.dry_run:
-    set_log(log_dict, "end")
+    set_log(log_dict, "error" if failed_kpis else "end")
+
+if failed_kpis:
+    sys.exit(f"Failed KPIs: {failed_kpis}")
