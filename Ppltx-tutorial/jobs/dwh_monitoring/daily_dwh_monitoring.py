@@ -48,7 +48,7 @@ tutorial_path = Path(__file__).resolve().parents[2]
 temp_path = tutorial_path.parent / "temp/data/Ppltx-tutorial/jobs/dwh_monitoring"
 sys.path.insert(0, str(tutorial_path / "utilities"))
 
-from my_etl_files import ensureDirectory, writeFile
+from my_etl_files import ensureDirectory, writeFile, header
 
 
 def process_command_line(argv):
@@ -145,17 +145,18 @@ run_time = datetime.now()
 uid = str(uuid.uuid4())[:8]
 
 if datasets:
-    print("Datasets in project {}:".format(project))
+    header("Datasets in project: `{}`:".format(project))
     for dataset in datasets:
         print("\t{}".format(dataset.dataset_id))
         dataset_id = dataset.dataset_id
+        print("Tables contained in `{}.{}`:".format(project, dataset_id))
         # get tables from dataset
         tables = client.list_tables(dataset_id)  # Make an API request.
 
         # iterate over all tables
         for table_var in tables:
             table_id = "{}.{}.{}".format(table_var.project, table_var.dataset_id, table_var.table_id)
-            # print(table_id)
+            print("\t\t{}".format(table_id))
             table = client.get_table(table_id)  # Make an API request.
             table_info = {
                 "run_time": run_time,
@@ -182,6 +183,9 @@ job_config = bigquery.LoadJobConfig(
     write_disposition=write_disposition
     )
 
+
+header("project list")
+header("Load data to table")
 
 # load tables data into a table
 dst_table = f"{write_project}.bi_final_project.tables_in_project"
